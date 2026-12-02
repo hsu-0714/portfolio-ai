@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alex Hsu — Business Intelligence &amp; Web Builder</title>
+  <meta name="description" content="Personal portfolio of Alex Hsu — Business Intelligence Analyst, Full-Stack Web Developer, and AI Workflow Builder. Chat with Alex's Haiku-powered AI assistant." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Alex Hsu Home">
+        <span class="brand-mark">AH</span>
+        <span class="brand-name">Alex Hsu</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="btn btn-primary btn-sm open-chat-trigger" type="button">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Ask My AI
+        </button>
+        <button id="mobile-menu-btn" class="icon-btn mobile-only" type="button" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav" hidden>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Available for BI, Analytics &amp; Web Projects · Taipei, Taiwan
+          </div>
+
+          <h1>
+            Turning messy business data into
+            <span class="gradient-text">clear decisions &amp; smart web apps.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Hi, I'm <strong>Alex Hsu (許哲維)</strong> — a Business Intelligence Analyst and Full-Stack Web Builder.
+            I bridge SQL/Python analytics, interactive dashboards, and LLM-powered automation to help teams move faster.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary open-chat-trigger" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              Chat with My AI Assistant
+            </button>
+            <a href="#projects" class="btn btn-secondary">View Featured Work</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-value">3+ yrs</span>
+              <span class="metric-label">BI &amp; Analytics</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">15+</span>
+              <span class="metric-label">Dashboards &amp; Apps</span>
+            </div>
+            <div class="metric">
+              <span class="metric-value">Haiku 5.5</span>
+              <span class="metric-label">AI Concierge Online</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick profile and AI preview">
+          <div class="card-top">
+            <div class="avatar" aria-hidden="true">AH</div>
+            <div>
+              <h2 class="card-name">Alex Hsu</h2>
+              <p class="card-role">BI Analyst &amp; AI App Builder</p>
+            </div>
+          </div>
+
+          <ul class="card-facts">
+            <li><span>Location</span><strong>Taipei, Taiwan (UTC+8)</strong></li>
+            <li><span>Education</span><strong>B.S. Information Management</strong></li>
+            <li><span>Focus</span><strong>BI, SQL, Python, LLM Workflows</strong></li>
+            <li><span>Languages</span><strong>Mandarin (Native), English (Fluent)</strong></li>
+          </ul>
+
+          <div class="card-ai-box">
+            <p class="card-ai-label">Try asking my AI assistant:</p>
+            <div class="mini-prompts">
+              <button class="mini-prompt-btn" type="button" data-prompt="What kind of Business Intelligence work has Alex done?">
+                "What BI work has Alex done?"
+              </button>
+              <button class="mini-prompt-btn" type="button" data-prompt="What are Alex's hobbies outside of work?">
+                "What are Alex's hobbies?"
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">01 / About Me</span>
+          <h2>Analytical rigor meets practical product building.</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text card">
+            <p>
+              I started in <strong>Business Intelligence &amp; Data Analytics</strong>, helping retail and SaaS teams untangle fragmented spreadsheets into automated KPI pipelines and executive dashboards.
+            </p>
+            <p>
+              Over time, I realized insights have the highest impact when paired with usable interfaces. Today, I combine <strong>data modeling (SQL, Python, Power BI, Looker Studio)</strong> with lightweight <strong>web engineering and AI agents</strong> (Apps Script, OpenRouter, Claude Haiku) so teams can query answers naturally instead of digging through static reports.
+            </p>
+            <p>
+              Outside of data and code, you'll find me brewing single-origin pour-over coffee, cycling along Taipei's riverside bikeways, and experimenting with street photography.
+            </p>
+          </div>
+
+          <div class="about-highlights">
+            <div class="highlight-card card">
+              <h3>What I Care About</h3>
+              <ul>
+                <li><strong>Decision-first metrics:</strong> Every chart should answer a real operational question.</li>
+                <li><strong>Zero-bloat architecture:</strong> Static sites + serverless scripts that run reliably at low cost.</li>
+                <li><strong>Human-friendly AI:</strong> Assistants grounded in verified facts rather than generic fluff.</li>
+              </ul>
+            </div>
+            <div class="highlight-card card">
+              <h3>Quick Facts</h3>
+              <div class="fact-tags">
+                <span class="tag">Taipei, TW</span>
+                <span class="tag">Pour-over Coffee</span>
+                <span class="tag">Cycling</span>
+                <span class="tag">Open Data</span>
+                <span class="tag">Bilingual EN / 中文</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">02 / Capabilities</span>
+          <h2>Tools &amp; technologies I work with.</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card card">
+            <div class="skill-icon">BI</div>
+            <h3>Business Intelligence</h3>
+            <p>Translating raw transactional logs into executive KPIs, cohort retention, and forecasting models.</p>
+            <div class="chip-list">
+              <span>SQL (PostgreSQL / BigQuery)</span>
+              <span>Power BI</span>
+              <span>Tableau</span>
+              <span>Looker Studio</span>
+              <span>Excel / DAX</span>
+            </div>
+          </article>
+
+          <article class="skill-card card">
+            <div class="skill-icon">PY</div>
+            <h3>Data Engineering &amp; Python</h3>
+            <p>Building automated ETL pipelines, anomaly detection scripts, and clean analytical datasets.</p>
+            <div class="chip-list">
+              <span>Python</span>
+              <span>Pandas / Polars</span>
+              <span>scikit-learn</span>
+              <span>dbt</span>
+              <span>REST APIs</span>
+            </div>
+          </article>
+
+          <article class="skill-card card">
+            <div class="skill-icon">FE</div>
+            <h3>Web &amp; Frontend</h3>
+            <p>Crafting fast, accessible, responsive web interfaces hosted cleanly on GitHub Pages.</p>
+            <div class="chip-list">
+              <span>HTML5 &amp; CSS3</span>
+              <span>JavaScript (ES6+)</span>
+              <span>Chart.js / D3</span>
+              <span>Tailwind CSS</span>
+              <span>GitHub Pages</span>
+            </div>
+          </article>
+
+          <article class="skill-card card">
+            <div class="skill-icon">AI</div>
+            <h3>AI &amp; Serverless Automation</h3>
+            <p>Connecting LLM reasoning models to real workflows without heavy infrastructure overhead.</p>
+            <div class="chip-list">
+              <span>Google Apps Script</span>
+              <span>OpenRouter API</span>
+              <span>Claude Haiku</span>
+              <span>Prompt Engineering</span>
+              <span>Google Workspace</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">03 / Selected Work</span>
+          <h2>Projects &amp; case studies.</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card card">
+            <div class="project-meta">
+              <span class="project-badge">Business Intelligence</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>RetailPulse KPI &amp; Cohort Suite</h3>
+            <p>
+              Unified POS, e-commerce, and CRM tables into a single BigQuery warehouse and Power BI dashboard suite for a 12-store retail brand, cutting weekly reporting prep from 8 hours to 15 minutes.
+            </p>
+            <div class="chip-list">
+              <span>BigQuery</span>
+              <span>Power BI</span>
+              <span>SQL</span>
+              <span>Cohort Analysis</span>
+            </div>
+            <button class="text-link project-ask-btn" type="button" data-prompt="Tell me more about Alex's RetailPulse KPI & Cohort Suite project and its business impact.">
+              Ask AI about this project &rarr;
+            </button>
+          </article>
+
+          <article class="project-card card">
+            <div class="project-meta">
+              <span class="project-badge">AI + Serverless</span>
+              <span class="project-year">2026</span>
+            </div>
+            <h3>Zero-Server AI Portfolio Concierge</h3>
+            <p>
+              A static GitHub Pages frontend paired with a Google Apps Script proxy calling Claude Haiku 5.5 via OpenRouter—preserving multi-turn reasoning details while keeping API keys off the client.
+            </p>
+            <div class="chip-list">
+              <span>GitHub Pages</span>
+              <span>Google Apps Script</span>
+              <span>OpenRouter</span>
+              <span>Claude Haiku 5.5</span>
+            </div>
+            <button class="text-link project-ask-btn" type="button" data-prompt="How does Alex's Zero-Server AI Portfolio Concierge work technically?">
+              Ask AI about this project &rarr;
+            </button>
+          </article>
+
+          <article class="project-card card">
+            <div class="project-meta">
+              <span class="project-badge">Data Science</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>SupplyChain Stockout Early-Warning</h3>
+            <p>
+              Built a Python lead-time forecasting and safety-stock alert pipeline connected to Google Sheets and Slack webhooks, reducing high-velocity SKU stockouts by 24% during peak season.
+            </p>
+            <div class="chip-list">
+              <span>Python</span>
+              <span>Pandas</span>
+              <span>Time-Series</span>
+              <span>Google Sheets API</span>
+            </div>
+            <button class="text-link project-ask-btn" type="button" data-prompt="What were the results and architecture of the SupplyChain Stockout Early-Warning project?">
+              Ask AI about this project &rarr;
+            </button>
+          </article>
+
+          <article class="project-card card">
+            <div class="project-meta">
+              <span class="project-badge">Web App</span>
+              <span class="project-year">2025</span>
+            </div>
+            <h3>CityBike Demand Explorer</h3>
+            <p>
+              Interactive web visualization analyzing 1.2M+ Taipei bike-sharing trips by hour, weather, and station cluster, helping identify evening commute rebalancing bottlenecks.
+            </p>
+            <div class="chip-list">
+              <span>JavaScript</span>
+              <span>Chart.js</span>
+              <span>Open Data</span>
+              <span>Geospatial</span>
+            </div>
+            <button class="text-link project-ask-btn" type="button" data-prompt="Tell me about the CityBike Demand Explorer project.">
+              Ask AI about this project &rarr;
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">04 / Journey</span>
+          <h2>Experience &amp; education.</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item card">
+            <div class="timeline-date">2025 — Present</div>
+            <div class="timeline-body">
+              <h3>Business Intelligence Analyst · CloudPeak Retail Tech</h3>
+              <p>Lead self-serve BI modeling, automated revenue &amp; retention dashboards, and internal AI Q&amp;A bots for merchandising and operations teams.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item card">
+            <div class="timeline-date">2024 — 2025</div>
+            <div class="timeline-body">
+              <h3>Data Analytics Intern · NovaCommerce</h3>
+              <p>Built SQL attribution queries, A/B test readouts for checkout experiments, and automated daily Google Sheets executive summaries via Apps Script.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item card">
+            <div class="timeline-date">2021 — 2025</div>
+            <div class="timeline-body">
+              <h3>B.S. in Information Management · Taipei University</h3>
+              <p>Focused on Business Intelligence, Database Systems, and Human-Computer Interaction. Capstone project won Best Practical Analytics Award.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="contact-banner card">
+          <div>
+            <span class="eyebrow">05 / Connect</span>
+            <h2>Have a question or project in mind?</h2>
+            <p>
+              You can ask my AI assistant right now for instant answers about my work, or reach out directly via email or GitHub.
+            </p>
+            <div class="contact-links">
+              <a href="mailto:alex.hsu.demo@example.com" class="btn btn-secondary">alex.hsu.demo@example.com</a>
+              <a href="https://github.com/hsu-0714" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+              <button class="btn btn-primary open-chat-trigger" type="button">Ask AI Assistant</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Alex Hsu. Hosted on GitHub Pages · AI Customer Service powered by Google Apps Script &amp; Claude Haiku 5.5.</p>
+      <p class="footer-note">Simulated portfolio template — customize your details in <code>index.html</code> and <code>gas-backend/Code.gs</code>.</p>
+    </div>
+  </footer>
+
+  <!-- Floating AI Customer Service Launcher -->
+  <button id="chat-launcher" class="chat-launcher" type="button" aria-label="Open AI Customer Service chat" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+    <span class="launcher-label">Ask AI about Alex</span>
+  </button>
+
+  <!-- AI Customer Service Chat Drawer -->
+  <aside id="chat-drawer" class="chat-drawer" aria-label="AI Customer Service" hidden>
+    <div class="chat-header">
+      <div class="chat-title-group">
+        <span class="chat-status-dot" aria-hidden="true"></span>
+        <div>
+          <h2 id="assistant-name">Alex's AI Assistant</h2>
+          <p id="assistant-subtitle">Powered by Claude Haiku 5.5</p>
+        </div>
+      </div>
+      <div class="chat-header-actions">
+        <button id="chat-settings-btn" class="chat-icon-btn" type="button" title="Configure Apps Script URL" aria-label="Configure Apps Script URL">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="chat-clear-btn" class="chat-icon-btn" type="button" title="Reset conversation" aria-label="Reset conversation">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+        </button>
+        <button id="chat-close-btn" class="chat-icon-btn" type="button" title="Close chat" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Optional Runtime GAS Endpoint Config Panel -->
+    <div id="gas-settings-panel" class="gas-settings-panel" hidden>
+      <label for="gas-url-input">Google Apps Script Web App URL</label>
+      <p class="gas-help">Paste your deployed <code>.../exec</code> URL to test right away, or set it permanently in <code>config.js</code>.</p>
+      <div class="gas-input-row">
+        <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        <button id="gas-save-btn" class="btn btn-primary btn-sm" type="button">Save</button>
+      </div>
+      <p id="gas-status-text" class="gas-status-text"></p>
+    </div>
+
+    <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
+
+    <div id="quick-questions" class="quick-questions"></div>
+
+    <form id="chat-form" class="chat-form">
+      <textarea
+        id="chat-input"
+        rows="1"
+        placeholder="Ask about Alex's skills, projects, background..."
+        aria-label="Message to Alex's AI assistant"
+        required
+      ></textarea>
+      <button id="chat-send-btn" type="submit" class="send-btn" aria-label="Send message">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </form>
+  </aside>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
