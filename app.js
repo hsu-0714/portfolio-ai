@@ -23,11 +23,6 @@
   const chatDrawer = document.getElementById("chat-drawer");
   const chatCloseBtn = document.getElementById("chat-close-btn");
   const chatClearBtn = document.getElementById("chat-clear-btn");
-  const chatSettingsBtn = document.getElementById("chat-settings-btn");
-  const gasSettingsPanel = document.getElementById("gas-settings-panel");
-  const gasUrlInput = document.getElementById("gas-url-input");
-  const gasSaveBtn = document.getElementById("gas-save-btn");
-  const gasStatusText = document.getElementById("gas-status-text");
 
   const chatMessagesEl = document.getElementById("chat-messages");
   const quickQuestionsEl = document.getElementById("quick-questions");
@@ -87,57 +82,13 @@
   });
 
   // -------------------------------------------------------
-  // GAS 後端網址讀取與設定
+  // 後端連線網址讀取（優先讀取 config.js，並相容既有瀏覽器暫存）
   // -------------------------------------------------------
   function getGasEndpoint() {
-    const override = (localStorage.getItem(STORAGE_KEYS.GAS_URL) || "").trim();
-    if (override) return override;
-    return (cfg.GAS_WEB_APP_URL || "").trim();
-  }
-
-  function refreshGasPanelState() {
-    const override = (localStorage.getItem(STORAGE_KEYS.GAS_URL) || "").trim();
     const configured = (cfg.GAS_WEB_APP_URL || "").trim();
-    gasUrlInput.value = override || configured;
-
-    if (override) {
-      gasStatusText.textContent = "目前使用瀏覽器暫存的自訂 Apps Script 網址。";
-    } else if (configured) {
-      gasStatusText.textContent = "目前使用 config.js 中設定的 Apps Script 網址。";
-    } else {
-      gasStatusText.textContent = "尚未設定 Apps Script 網址。";
-    }
+    if (configured) return configured;
+    return (localStorage.getItem(STORAGE_KEYS.GAS_URL) || "").trim();
   }
-
-  chatSettingsBtn?.addEventListener("click", () => {
-    const isHidden = gasSettingsPanel.hasAttribute("hidden");
-    if (isHidden) {
-      refreshGasPanelState();
-      gasSettingsPanel.removeAttribute("hidden");
-    } else {
-      gasSettingsPanel.setAttribute("hidden", "");
-    }
-  });
-
-  gasSaveBtn?.addEventListener("click", () => {
-    const val = gasUrlInput.value.trim();
-    if (!val) {
-      localStorage.removeItem(STORAGE_KEYS.GAS_URL);
-      refreshGasPanelState();
-      return;
-    }
-    if (!/^https:\/\/script\.google\.com\//i.test(val)) {
-      gasStatusText.textContent = "請輸入正確的 https://script.google.com/... 網址。";
-      return;
-    }
-    localStorage.setItem(STORAGE_KEYS.GAS_URL, val);
-    refreshGasPanelState();
-    gasSettingsPanel.setAttribute("hidden", "");
-    appendMessage(
-      "assistant",
-      "已儲存 Apps Script 網址！現在您可以開始詢問任何關於 Alex 的問題。"
-    );
-  });
 
   // -------------------------------------------------------
   // 對話抽屜開關與重設
@@ -238,10 +189,8 @@
       appendMessage("user", text);
       appendMessage(
         "error",
-        "尚未連接後端：請先將 gas-backend/Code.gs 部署為 Google Apps Script 網頁應用程式，並把 /exec 網址貼到 config.js（或點擊上方齒輪圖示測試）。"
+        "AI 客服目前尚未完成連線設定，請稍後再試或透過 Email 與 Alex 聯繫。"
       );
-      gasSettingsPanel.removeAttribute("hidden");
-      refreshGasPanelState();
       return;
     }
 
@@ -269,14 +218,14 @@
       });
 
       if (!response.ok) {
-        throw new Error(`Apps Script 回傳 HTTP ${response.status}`);
+        throw new Error(`HTTP ${response.status}`);
       }
 
       const data = await response.json();
       typingBubble.remove();
 
       if (!data.ok) {
-        throw new Error(data.error || "Apps Script 後端發生未知錯誤。");
+        throw new Error(data.error || "服務暫時無法回應。");
       }
 
       const assistantReply = (data.reply || "").trim() || "（空白回覆）";
@@ -297,7 +246,7 @@
       conversationHistory.pop();
       appendMessage(
         "error",
-        `無法連線至 AI 客服：${err.message}。請確認 Apps Script 網頁應用程式已部署且存取權限設為「所有人（Anyone）」。`
+        `暫時無法取得 AI 回覆，請稍後再試或透過頁面下方的聯絡方式聯繫 Alex。`
       );
     } finally {
       isSending = false;

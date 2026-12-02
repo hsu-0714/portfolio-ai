@@ -816,51 +816,6 @@ code {
   color: var(--text);
 }
 
-.gas-settings-panel {
-  padding: 0.9rem 1rem;
-  background: var(--bg-alt);
-  border-bottom: 1px solid var(--border);
-  font-size: 0.82rem;
-}
-
-.gas-settings-panel[hidden] {
-  display: none;
-}
-
-.gas-settings-panel label {
-  display: block;
-  font-weight: 600;
-  margin-bottom: 0.2rem;
-}
-
-.gas-help {
-  margin: 0 0 0.55rem;
-  color: var(--text-muted);
-  font-size: 0.77rem;
-}
-
-.gas-input-row {
-  display: flex;
-  gap: 0.45rem;
-}
-
-.gas-input-row input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.45rem 0.65rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.8rem;
-}
-
-.gas-status-text {
-  margin: 0.45rem 0 0;
-  font-size: 0.76rem;
-  color: var(--emerald);
-}
-
 .chat-messages {
   flex: 1;
   overflow-y: auto;

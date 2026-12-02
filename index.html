@@ -421,12 +421,6 @@
         </div>
       </div>
       <div class="chat-header-actions">
-        <button id="chat-settings-btn" class="chat-icon-btn" type="button" title="設定 Apps Script 網址" aria-label="設定 Apps Script 網址">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
         <button id="chat-clear-btn" class="chat-icon-btn" type="button" title="重新開始對話" aria-label="重新開始對話">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="1 4 1 10 7 10"></polyline>
@@ -440,17 +434,6 @@
           </svg>
         </button>
       </div>
-    </div>
-
-    <!-- Google Apps Script 網址設定面板 -->
-    <div id="gas-settings-panel" class="gas-settings-panel" hidden>
-      <label for="gas-url-input">Google Apps Script 網頁應用程式網址</label>
-      <p class="gas-help">貼上您部署的 <code>.../exec</code> 網址即可立即測試，或永久寫入 <code>config.js</code>。</p>
-      <div class="gas-input-row">
-        <input id="gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
-        <button id="gas-save-btn" class="btn btn-primary btn-sm" type="button">儲存</button>
-      </div>
-      <p id="gas-status-text" class="gas-status-text"></p>
     </div>
 
     <div id="chat-messages" class="chat-messages" role="log" aria-live="polite"></div>
