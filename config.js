@@ -18,7 +18,7 @@ window.PORTFOLIO_CONFIG = {
   ASSISTANT_NAME: "Alex 的 AI 客服",
   ASSISTANT_SUBTITLE: "由 Claude Haiku 5.5 驅動",
   WELCOME_MESSAGE:
-    "您好！我是許哲維（Alex）的專屬 AI 客服助手。歡迎詢問任何關於 Alex 的背景經歷、商業智慧（BI）與網頁作品、技術能力或聯絡方式！",
+    "您好！我是 Alex Hsu 的專屬 AI 客服助手。歡迎詢問任何關於 Alex 的背景經歷、商業智慧（BI）與網頁作品、技術能力或聯絡方式！",
 
   // 對話視窗中的快速提問按鈕
   QUICK_QUESTIONS: [
