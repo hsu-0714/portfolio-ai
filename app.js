@@ -1,9 +1,9 @@
 /**
- * Portfolio & AI Customer Service Frontend Logic
- * ----------------------------------------------
- * Communicates with Google Apps Script (GAS) Web App via text/plain POST
- * so browsers do not send an unsupported CORS OPTIONS preflight to GAS.
- * Preserves OpenRouter `reasoning_details` across multi-turn conversations.
+ * 個人介紹網站與 AI 客服前端邏輯
+ * --------------------------------
+ * 使用 text/plain 發送 POST 請求至 Google Apps Script (GAS)，
+ * 以避免瀏覽器觸發 GAS 不支援的 CORS OPTIONS 預檢請求。
+ * 多輪對話中會完整保留 OpenRouter 回傳的 `reasoning_details`。
  */
 
 (() => {
@@ -13,7 +13,7 @@
     GAS_URL: "portfolio_gas_url_override"
   };
 
-  // DOM References
+  // DOM 參照
   const htmlEl = document.documentElement;
   const themeToggleBtn = document.getElementById("theme-toggle");
   const mobileMenuBtn = document.getElementById("mobile-menu-btn");
@@ -45,12 +45,12 @@
     assistantSubtitleEl.textContent = cfg.ASSISTANT_SUBTITLE;
   }
 
-  // Conversation state (mirrors OpenRouter multi-turn format with reasoning_details)
+  // 對話紀錄狀態（完整保留 OpenRouter 多輪格式與 reasoning_details）
   let conversationHistory = [];
   let isSending = false;
 
   // -------------------------------------------------------
-  // Theme Handling
+  // 深淺色主題切換
   // -------------------------------------------------------
   const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
   if (savedTheme === "dark" || savedTheme === "light") {
@@ -66,7 +66,7 @@
   });
 
   // -------------------------------------------------------
-  // Mobile Navigation
+  // 手機版選單
   // -------------------------------------------------------
   mobileMenuBtn?.addEventListener("click", () => {
     const isHidden = mobileNav.hasAttribute("hidden");
@@ -87,7 +87,7 @@
   });
 
   // -------------------------------------------------------
-  // GAS Endpoint Resolution
+  // GAS 後端網址讀取與設定
   // -------------------------------------------------------
   function getGasEndpoint() {
     const override = (localStorage.getItem(STORAGE_KEYS.GAS_URL) || "").trim();
@@ -101,11 +101,11 @@
     gasUrlInput.value = override || configured;
 
     if (override) {
-      gasStatusText.textContent = "Using custom Apps Script URL saved in this browser.";
+      gasStatusText.textContent = "目前使用瀏覽器暫存的自訂 Apps Script 網址。";
     } else if (configured) {
-      gasStatusText.textContent = "Using Apps Script URL from config.js.";
+      gasStatusText.textContent = "目前使用 config.js 中設定的 Apps Script 網址。";
     } else {
-      gasStatusText.textContent = "No Apps Script URL configured yet.";
+      gasStatusText.textContent = "尚未設定 Apps Script 網址。";
     }
   }
 
@@ -127,7 +127,7 @@
       return;
     }
     if (!/^https:\/\/script\.google\.com\//i.test(val)) {
-      gasStatusText.textContent = "Please enter a valid https://script.google.com/... URL.";
+      gasStatusText.textContent = "請輸入正確的 https://script.google.com/... 網址。";
       return;
     }
     localStorage.setItem(STORAGE_KEYS.GAS_URL, val);
@@ -135,12 +135,12 @@
     gasSettingsPanel.setAttribute("hidden", "");
     appendMessage(
       "assistant",
-      "Apps Script URL saved! You can now ask me anything about Alex."
+      "已儲存 Apps Script 網址！現在您可以開始詢問任何關於 Alex 的問題。"
     );
   });
 
   // -------------------------------------------------------
-  // Chat Drawer Open / Close / Reset
+  // 對話抽屜開關與重設
   // -------------------------------------------------------
   function openChat() {
     chatDrawer.removeAttribute("hidden");
@@ -167,7 +167,7 @@
     btn.addEventListener("click", openChat);
   });
 
-  // Pre-filled prompt triggers (Hero & Project cards)
+  // 預設問題觸發（Hero 與專案卡片）
   document.querySelectorAll("[data-prompt]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const promptText = btn.getAttribute("data-prompt");
@@ -198,7 +198,7 @@
     appendMessage(
       "assistant",
       cfg.WELCOME_MESSAGE ||
-        "Hi! Ask me anything about Alex's experience, projects, or skills."
+        "您好！歡迎詢問任何關於 Alex 的經歷、專案作品或專業技能的問題。"
     );
     renderQuickQuestions();
   }
@@ -206,7 +206,7 @@
   chatClearBtn?.addEventListener("click", resetChat);
 
   // -------------------------------------------------------
-  // Message Rendering
+  // 訊息氣泡渲染
   // -------------------------------------------------------
   function appendMessage(role, text) {
     const bubble = document.createElement("div");
@@ -220,14 +220,14 @@
   function appendTypingIndicator() {
     const bubble = document.createElement("div");
     bubble.className = "msg msg-assistant";
-    bubble.innerHTML = `<div class="typing-dots" aria-label="Thinking"><span></span><span></span><span></span></div>`;
+    bubble.innerHTML = `<div class="typing-dots" aria-label="思考中"><span></span><span></span><span></span></div>`;
     chatMessagesEl.appendChild(bubble);
     chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
     return bubble;
   }
 
   // -------------------------------------------------------
-  // Send Message to Google Apps Script -> OpenRouter (Haiku)
+  // 傳送訊息至 Google Apps Script -> OpenRouter (Claude Haiku 5.5)
   // -------------------------------------------------------
   async function sendUserMessage(rawText) {
     const text = (rawText || "").trim();
@@ -238,7 +238,7 @@
       appendMessage("user", text);
       appendMessage(
         "error",
-        "Backend not connected yet: please deploy gas-backend/Code.gs as a Google Apps Script Web App and paste its /exec URL in config.js (or click the gear icon above)."
+        "尚未連接後端：請先將 gas-backend/Code.gs 部署為 Google Apps Script 網頁應用程式，並把 /exec 網址貼到 config.js（或點擊上方齒輪圖示測試）。"
       );
       gasSettingsPanel.removeAttribute("hidden");
       refreshGasPanelState();
@@ -257,7 +257,7 @@
     const typingBubble = appendTypingIndicator();
 
     try {
-      // IMPORTANT: Use text/plain to avoid CORS OPTIONS preflight against Google Apps Script.
+      // 注意：必須使用 text/plain，避免瀏覽器對 Google Apps Script 發送不支援的 CORS OPTIONS 預檢
       const response = await fetch(gasUrl, {
         method: "POST",
         headers: {
@@ -269,20 +269,20 @@
       });
 
       if (!response.ok) {
-        throw new Error(`Apps Script returned HTTP ${response.status}`);
+        throw new Error(`Apps Script 回傳 HTTP ${response.status}`);
       }
 
       const data = await response.json();
       typingBubble.remove();
 
       if (!data.ok) {
-        throw new Error(data.error || "Unknown error from Apps Script backend.");
+        throw new Error(data.error || "Apps Script 後端發生未知錯誤。");
       }
 
-      const assistantReply = (data.reply || "").trim() || "(Empty response)";
+      const assistantReply = (data.reply || "").trim() || "（空白回覆）";
       appendMessage("assistant", assistantReply);
 
-      // Preserve reasoning_details unmodified for multi-turn OpenRouter reasoning continuity
+      // 原封不動保留 reasoning_details 以延續 OpenRouter 多輪推理上下文
       const assistantMessage = {
         role: "assistant",
         content: assistantReply
@@ -293,11 +293,11 @@
       conversationHistory.push(assistantMessage);
     } catch (err) {
       typingBubble.remove();
-      // Roll back the failed user turn so retry stays clean
+      // 若失敗則退回剛才的使用者訊息，方便重試
       conversationHistory.pop();
       appendMessage(
         "error",
-        `Could not reach AI assistant: ${err.message}. Verify your Apps Script Web App is deployed with access set to "Anyone".`
+        `無法連線至 AI 客服：${err.message}。請確認 Apps Script 網頁應用程式已部署且存取權限設為「所有人（Anyone）」。`
       );
     } finally {
       isSending = false;
@@ -325,6 +325,6 @@
     sendUserMessage(chatInput.value);
   });
 
-  // Initialize chat view
+  // 初始化對話視窗
   resetChat();
 })();
